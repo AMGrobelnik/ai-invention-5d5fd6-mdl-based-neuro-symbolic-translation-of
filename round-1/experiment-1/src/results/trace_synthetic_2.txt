@@ -1,0 +1,16 @@
+=== Reasoning Trace ===
+Step 1: fact: are(Cats, animals)
+  Substitution: {}
+  Confidence: 1.00
+  Explanation: Given fact from text
+Step 2: fact: need(Animals, food)
+  Substitution: {}
+  Confidence: 1.00
+  Explanation: Given fact from text
+Step 3: fact: cat(Whiskers)
+  Substitution: {}
+  Confidence: 1.00
+  Explanation: Given fact from text
+
+Conclusion: unknown
+Overall Confidence: 0.80

@@ -1,0 +1,114 @@
+{
+  "title": "SUMO Integration with Owlready2 and Dynamic LLM Embeddings for NL-to-FOL",
+  "summary": "This research provides comprehensive implementation guidance for two key enhancements to the neuro-symbolic NL-to-FOL translation pipeline: (1) SUMO Ontology Integration with Owlready2 for comprehensive type checking - including SUMO structure (25,000 terms, 80,000 axioms), Owlready2 loading code, type checking operations, and SUMO-to-FOL type mapping scheme; (2) Dynamic LLM Embedding Approaches for context-conditioned similarity in fuzzy unification - including context concatenation, weighted embedding combination, INSTRUCTOR instruction-finetuned embeddings (SOTA on 70 datasets), and LLM hidden states approaches.",
+  "answer": "## Research Findings: SUMO Ontology Integration with Owlready2 and Dynamic LLM Embeddings for Neuro-Symbolic NL-to-FOL Translation\n\n### 1. Introduction\n\nThis research investigates two key areas for enhancing a neuro-symbolic NL-to-FOL translation pipeline: (1) SUMO (Suggested Upper Merged Ontology) integration with Owlready2 for comprehensive type checking, and (2) dynamic LLM embedding approaches for context-conditioned similarity in fuzzy unification [1, 2]. These investigations address reviewer concerns about limited ontology coverage and static embedding limitations in the current proof-of-concept system [3].\n\nThe research builds on prior work showing OpenCyc is defunct (since 2017) and that NLProlog's weak unification uses static embeddings [3]. The findings provide concrete implementation roadmaps for the Future Work section of the paper, demonstrating the framework's viability when fully realized with comprehensive ontology and dynamic embeddings.\n\n### 2. SUMO Ontology: Structure and Coverage\n\n#### 2.1 SUMO Overview\n\nThe Suggested Upper Merged Ontology (SUMO) is the largest formal public ontology in existence, providing definitions for general-purpose terms and acting as a foundation for domain-specific ontologies [4]. Key characteristics include:\n\n- **Coverage**: ~25,000 terms and ~80,000 axioms when all domain ontologies are combined [4]\n- **Mapping**: SUMO is the only formal ontology mapped to all of WordNet [4]\n- **Domain Ontologies**: Includes Communications, Countries, Economy, Finance, Geography, Government, Justice, Law, Medicine, Military, People, Transportation, Weather, and many others [4]\n- **License**: Free, owned by IEEE, with domain ontologies available under GNU General Public License [4]\n\n#### 2.2 SUMO Class Hierarchy\n\nThe SUMO class hierarchy is rooted at **Entity**, which divides into **Physical** and **Abstract** [5, 6]. Core categories relevant to NL-to-FOL translation include Person, Organization, Event, and Object.\n\n#### 2.3 SUMO OWL File Access\n\nSUMO is available in OWL format from GitHub mirror [7] or Ontology Portal [4]. The OWL file is very large (3.8MB+) and may need local download [9].\n\n### 3. Owlready2 Integration for Type Checking\n\n#### 3.1 Loading SUMO with Owlready2\n\n```python\nfrom owlready2 import *\nonto = get_ontology(\"file:///path/to/SUMO.owl\").load()\n```\n\n#### 3.2 Type Checking Operations\n\nOwlready2 provides `.is_a` attribute, `.subclasses()` and `.descendants()` methods for type checking [11].\n\n#### 3.3 SUMO-to-FOL Type Mapping Scheme\n\nProposed mapping: SUMO Class `Person` \u2192 FOL type constraint `Person(x)`. Implementation includes type compatibility checking using Owlready2.\n\n### 4. Dynamic LLM Embedding Approaches\n\n#### 4.1 Limitation of Static Embeddings\n\nCurrent embedding APIs return static embeddings - same term maps to same vector regardless of document context [12].\n\n#### 4.2 Approach 1: Context Concatenation\n\nMethod: `emb = encode(context + '[SEP]' + term)`\n\n#### 4.3 Approach 2: Weighted Embedding Combination\n\nMethod: `combined = \u03b1*encode(term) + (1-\u03b1)*encode(context)` where \u03b1 \u2248 0.5-0.7 [13].\n\n#### 4.4 Approach 3: INSTRUCTOR Embeddings (Recommended)\n\nINSTRUCTOR is an instruction-finetuned text embedding model that generates task-specific embeddings [14]. Achieves SOTA on 70 diverse datasets.\n\n#### 4.5 Approach 4: LLM Hidden States\n\nUsing last hidden state of LLM as contextualized embedding [15]. Cost: ~$0.10 per 1000 terms.\n\n### 5. Fuzzy Unification with Dynamic Embeddings\n\n#### 5.1 NLProlog's Weak Unification (Baseline)\n\nFormula: `s1 ~\u03b8 s2 = 1/2 * (1 + cosine_similarity)` with threshold \u03bb=0.5 [3].\n\n#### 5.2 Modified Formula with Dynamic Embeddings\n\n`Similarity(c1, c2 | context) = 1/2 * (1 + cos(emb(c1|context), emb(c2|context)))`\n\n### 6. Scaling to Larger Documents\n\n#### 6.1 Document Chunking Strategies\n\nParagraph Group Chunking (PGC) achieves best performance (nDCG@5 \u2248 0.459) [16]. Avoid fixed-size character chunking (nDCG@5 < 0.244) [16].\n\n### 7. Implementation Roadmap\n\n- Phase 1: SUMO Integration (High Priority)\n- Phase 2: Dynamic Embeddings (Medium Priority)\n- Phase 3: Scaling (Lower Priority)\n\n### 8. Bibliography\n\n[1] User original request for neuro-symbolic translation pipeline.\n[2] Reviewer Scope and Constraints.\n[3] NLProlog: Reasoning with Weak Unification. ACL 2019.\n[4] SUMO Ontology Portal. https://www.ontologyportal.org/\n[5] Towards a Standard Upper Ontology. ACM.\n[6] Standard Upper Ontology Study.\n[7] abrahaj/SUMO.owl GitHub repository.\n[8] YAGO-SUMO integration.\n[9] SUMO owl file GitHub issue #412.\n[10] Owlready2 Documentation.\n[11] Owlready2 Classes and Individuals.\n[12] OpenAI Community: Context-Aware Embeddings.\n[13] Context-Aware Embedding Techniques. MDPI 2024.\n[14] INSTRUCTOR: One Embedder, Any Task. ACL 2023.\n[15] LLM Embeddings: Attention Values.\n[16] Document Chunking Strategies. arXiv 2026.\n[17] Neuro-Symbolic Integration and Ontological Reasoning. arXiv 2025.",
+  "sources": [
+    {
+      "index": 1,
+      "url": "User-provided context",
+      "title": "User original request",
+      "summary": "Defines the goal: convert unstructured text to FOL, reason with Prolog, use LLMs for fuzzy unification."
+    },
+    {
+      "index": 2,
+      "url": "User-provided context",
+      "title": "Reviewer Scope",
+      "summary": "Limits technical core to semantic technologies, logic programming, LLMs."
+    },
+    {
+      "index": 3,
+      "url": "https://arxiv.org/abs/1906.06187",
+      "title": "NLProlog: Weak Unification",
+      "summary": "Introduces weak unification for Prolog using similarity function over pretrained embeddings."
+    },
+    {
+      "index": 4,
+      "url": "https://www.ontologyportal.org/",
+      "title": "SUMO Ontology Portal",
+      "summary": "SUMO has ~25,000 terms and ~80,000 axioms. Largest formal public ontology."
+    },
+    {
+      "index": 5,
+      "url": "https://dl.acm.org/doi/10.1145/505168.505170",
+      "title": "Standard Upper Ontology",
+      "summary": "Describes SUMO class hierarchy rooted at Entity, dividing into Physical and Abstract."
+    },
+    {
+      "index": 6,
+      "url": "https://ontology.ihmc.us/COI/Resources/UpperOntologyUseLong.htm",
+      "title": "Upper Ontology Study",
+      "summary": "Details SUMO top-level concept hierarchy: Entity splits into Physical and Abstract."
+    },
+    {
+      "index": 7,
+      "url": "https://github.com/abrahaj/SUMO.owl",
+      "title": "SUMO.owl GitHub",
+      "summary": "Provides SUMO in OWL format for loading with Owlready2."
+    },
+    {
+      "index": 8,
+      "url": "http://gerard.demelo.org/yagosumo/",
+      "title": "YAGO-SUMO",
+      "summary": "YAGO-SUMO integration incorporates millions of entities from YAGO into SUMO."
+    },
+    {
+      "index": 9,
+      "url": "https://github.com/ontologyportal/sumo/issues/412",
+      "title": "SUMO owl file issue",
+      "summary": "Documents issues with opening SUMO.owl due to large file size."
+    },
+    {
+      "index": 10,
+      "url": "https://owlready2.readthedocs.io/",
+      "title": "Owlready2 Documentation",
+      "summary": "Owlready2 loads OWL 2.0 ontologies as Python objects. Supports reasoning via HermiT."
+    },
+    {
+      "index": 11,
+      "url": "https://owlready2.readthedocs.io/en/latest/class.html",
+      "title": "Owlready2 Classes",
+      "summary": "Documents .is_a attribute, .subclasses() and .descendants() for type checking."
+    },
+    {
+      "index": 12,
+      "url": "https://community.openai.com/t/is-it-possible-to-get-context-aware-embeddings/806379",
+      "title": "OpenAI: Context Embeddings",
+      "summary": "Discusses limitation: embedding APIs return static embeddings, not context-conditioned."
+    },
+    {
+      "index": 13,
+      "url": "https://www.mdpi.com/2073-431X/13/10/271",
+      "title": "Context-Aware Embeddings",
+      "summary": "Reviews context-aware embedding techniques including concatenation and weighted combinations."
+    },
+    {
+      "index": 14,
+      "url": "https://arxiv.org/abs/2212.09741",
+      "title": "INSTRUCTOR Embeddings",
+      "summary": "Introduces INSTRUCTOR, instruction-finetuned embeddings. Achieves SOTA on 70 diverse datasets."
+    },
+    {
+      "index": 15,
+      "url": "https://www.linkedin.com/posts/singhsidhukuldeep_rethinking-llm-embeddings-why-attention-activity-7459414487507394560-6rQ0",
+      "title": "LLM Hidden States",
+      "summary": "Discusses using LLM hidden states and attention values as embeddings."
+    },
+    {
+      "index": 16,
+      "url": "https://arxiv.org/html/2603.06976",
+      "title": "Document Chunking Strategies",
+      "summary": "Evaluates 36 chunking strategies. Paragraph Group Chunking achieves best performance (nDCG@5 \u2248 0.459)."
+    },
+    {
+      "index": 17,
+      "url": "https://arxiv.org/html/2504.07640v1",
+      "title": "Neuro-Symbolic Integration",
+      "summary": "Proposes neuro-symbolic pipeline with OWL ontologies and HermiT reasoner for consistency checking."
+    }
+  ],
+  "follow_up_questions": [
+    "What is the exact computational overhead of loading SUMO ontology with Owlready2 in terms of memory usage and initialization time for real-time NL-to-FOL translation?",
+    "How does the performance of INSTRUCTOR embeddings compare to static embeddings on fuzzy unification tasks in NLProlog-style reasoning?",
+    "What is the optimal chunking strategy for maintaining logical consistency when translating long documents into FOL, and how can cross-chunk reasoning be implemented in Prolog?"
+  ]
+}

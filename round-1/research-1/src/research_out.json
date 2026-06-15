@@ -1,0 +1,84 @@
+{
+  "answer": "## Research Findings: MDL Formulation, OpenCyc Integration, and Fuzzy Unification for Neuro-Symbolic Translation\n\n### 1. Introduction\n\nThis research investigates three core components for a neuro-symbolic translation pipeline that converts natural language text into first-order logic (FOL) representations for probabilistic reasoning: (1) Minimum Description Length (MDL) formulation for selecting among candidate NL-to-FOL translations, (2) OpenCyc upper ontology integration for semantic type checking (or alternatives given OpenCyc's defunct status), and (3) fuzzy unification approaches with embedding-based similarity for Prolog reasoning. The pipeline aims to minimize hallucinations while maintaining human-auditable reasoning traces [1, 2].\n\n### 2. MDL Formulation for NL-to-FOL Translation Selection\n\n#### 2.1 Theoretical Foundation\n\nThe Minimum Description Length (MDL) principle states that the best model is the one that compresses the data the most [3]. In the two-part MDL formulation, the total description length is:\n\nL(M, E) = L(M) + L(E | M)\n\nwhere M is the model (FOL program), E is the data (natural language text), L(M) is the model complexity, and L(E|M) is the negative log-likelihood of the data given the model [3, 4].\n\nFor NL-to-FOL translation selection, we formulate:\n\nMDL(FOL) = L(FOL_program) + L(text | FOL_program)\n\nwhere:\n- L(FOL_program): Complexity of the FOL translation, measurable as AST node count, tree depth, or number of literals\n- L(text | FOL_program): Approximated as -log P(text | FOL), the probability of reconstructing the original text from the FOL program via backtranslation using an LLM\n\n#### 2.2 MADIL Framework Insights\n\nThe MADIL framework (MDL-based AI) for program synthesis in the ARC benchmark provides a concrete implementation [3]. Key insights applicable to our problem:\n\n1. Model Encoding: L(M) can be decomposed into input model and output model: L(M) = L(m_i | V^i) + L(m_o | V^o, X_mi) where m_i is the input model, m_o is the output model, and X_mi are variables defined in m_i [3].\n\n2. Data Encoding: L(E|M) is computed by finding the most compressive description D*_M for each example.\n\n3. Practical Implementation: For NL-to-FOL, generate k candidate FOL translations using an LLM, then score each using MDL(FOL). The winner minimizes MDL(FOL).\n\n#### 2.3 Minimum Message Length (MML) for ILP\n\nMML is a Bayesian alternative to MDL that explicitly uses priors over hypotheses [5]. The MML cost function is:\n\nC(h, E) = C(h) + C(E|h) = -log P(h) - log P(E|h)\n\nwhere C(h) is the hypothesis cost and C(E|h) is the examples cost [5]. MML has shown superior performance over MDL when learning from few or unbalanced examples [5].\n\n#### 2.4 Implementation Approach\n\n```python\ndef mdl_score(fol_program, original_text, llm_backtranslator):\n    # L(FOL_program): AST node count or tree depth\n    l_fol = ast_node_count(fol_program)\n    \n    # L(text | FOL_program): -log P(text | FOL)\n    backtranslated = llm_backtranslator(fol_program)\n    l_text_given_fol = -log(p_text_given_fol(original_text, backtranslated))\n    \n    return l_fol + l_text_given_fol\n\n# Beam search with k candidates\ncandidates = llm.generate_k_fol_translations(text, k=10)\nscored = [(c, mdl_score(c, text, llm)) for c in candidates]\nbest_fol = min(scored, key=lambda x: x[1])[0]\n```\n\n### 3. OpenCyc Integration for Semantic Type Checking\n\n#### 3.1 OpenCyc Status: DEFUNCT\n\nCritical Finding: OpenCyc has been defunct since March 2017 [6]. Cycorp retired OpenCyc, stating it was 'fragmented' and 'more confusing than helpful' [6]. The last version (OpenCyc 4.0, mid-2012) included 239,000 concepts [6].\n\nWhile OpenCyc 4.0 can still be downloaded from third-party backups (SourceForge), there is no active support or cloud API [6]. Implementing OpenCyc integration is not recommended for a reproducible 2025+ pipeline.\n\n#### 3.2 Alternative Upper Ontologies\n\nGiven OpenCyc's unavailability, we recommend these alternatives:\n\n1. SUMO (Suggested Upper Merged Ontology): A formal upper ontology with Python access via Owlready2 [7]. SUMO has been mapped to WordNet and includes definitions for general-purpose terms [7].\n\n2. DOLCE (Descriptive Ontology for Linguistic and Cognitive Engineering): An upper ontology designed for language and cognition [8].\n\n3. WordNet: A lexical database that can provide semantic type information. Accessible via NLTK in Python [9].\n\n4. Schema.org: A lightweight vocabulary for structured data on the web.\n\n#### 3.3 SUMO-based Type Checking Implementation\n\nUsing Owlready2 to access SUMO:\n\n```python\nfrom owlready2 import *\n\n# Load SUMO ontology\nonto = get_ontology('http://www.ontologyportal.org/SUMO.owl').load()\n\n# Define type checking function\ndef check_type(predicate, args, ontology):\n    'Check if args satisfy type constraints in ontology.'\n    for arg, expected_type in zip(args, predicate.signatures):\n        actual_types = get_types(arg, ontology)\n        if not is_compatible(expected_type, actual_types, ontology):\n            return (False, f'Type mismatch: {arg} expected {expected_type}, got {actual_types}')\n    return (True, '')\n```\n\n#### 3.4 Fallback: Simplified Upper Ontology\n\nIf SUMO proves too complex, implement a simplified upper ontology in Python.\n\n### 4. Fuzzy Unification with Embedding-Based Similarity\n\n#### 4.1 NLProlog's Weak Unification\n\nNLProlog (ACL 2019) extends a Prolog prover with a similarity function over pretrained sentence encoders [10]. The core innovation is weak unification, which replaces exact symbol matching with similarity-based matching [10].\n\nSimilarity Function [10]:\n\ns1 ~θ s2 = 1/2 * (1 + (e_θ(s1)^T e_θ(s2)) / (||e_θ(s1)|| * ||e_θ(s2)||)\n\nThis is the cosine similarity scaled to [0, 1]. e_θ is an encoder (e.g., Sentence2Vec) parameterized by θ [10].\n\nWeak Unification Algorithm [10]:\n- If f ~ f' >= λ (threshold), unification succeeds with score S' = S ∧ (f ~ f')\n- Aggregation of similarity scores uses t-norms: minimum or product\n- Default threshold λ = 0.5 in NLProlog\n\n#### 4.2 Dynamic LLM Embeddings\n\nStandard embeddings (e.g., Sentence2Vec) are not context-conditioned [11]. To incorporate document context:\n\n1. Concatenation Approach: Concatenate the document context with the term before encoding\n2. Weighted Embedding: Compute context embedding and term embedding, then use weighted combination\n3. LLM-based Embeddings: Use LLM embeddings that can incorporate instructional context\n\nLimitation: Current embedding APIs do not support true context-conditioned embeddings [11].\n\n#### 4.3 Implementation via Janus (SWI-Prolog - Python Interface)\n\nSWI-Prolog's Janus package provides bi-directional interfacing with Python [12]. This enables custom fuzzy unification in Python while using SWI-Prolog's reasoning engine.\n\n#### 4.4 Embedding Caching Strategy\n\nTo address computational bottleneck, implement embedding cache.\n\n### 5. Integration Plan and Pipeline Architecture\n\n#### 5.1 Pipeline Stages\n\n1. Translation: LLM generates k candidate FOL translations\n2. MDL Scoring: Score each with MDL(FOL) = L(FOL) + L(text|FOL)\n3. Ontology Checking: Verify type constraints using SUMO or simplified ontology\n4. Reasoning: Fuzzy-unification Prolog for queries\n5. Backtranslation: FOL to text, compare to original for faithfulness\n\n#### 5.2 Computational Bottleneck Analysis\n\n- MDL Search: k × (translation + backtranslation) - use small k (5-10)\n- Ontology Checking: Fast (local lookup) - negligible\n- Fuzzy Unification: Embedding + similarity - cache embeddings\n- Bottleneck: MDL search with large k and LLM-based backtranslation\n\n#### 5.3 Risk Mitigation\n\nRisk: OpenCyc unavailable - Mitigation: Use SUMO via Owlready2 or implement simplified upper ontology\nRisk: MDL search slow - Mitigation: Use small k (5-10), approximate L(text|FOL)\nRisk: Fuzzy unification slow - Mitigation: Cache embeddings, use efficient vector search (FAISS)\nRisk: Dynamic embeddings unavailable - Mitigation: Use static embeddings + context concatenation\nRisk: Janus installation complex - Mitigation: Use Docker image with SWI-Prolog + Janus pre-installed\n\n### 6. Feasibility Analysis\n\n#### 6.1 Computational Requirements\n\n- CPU: Single CPU sufficient for pipeline (MADIL runs in <1 min on single CPU [3])\n- RAM: 8GB+ for LLM backtranslation, 4GB+ without\n- GPU: Optional for embedding computation (can use CPU with FAISS)\n- Inference: Commodity hardware feasible\n\n#### 6.2 Confidence Assessment\n\nHigh Confidence (directly supported by papers):\n- MDL formulation for model selection [3, 5]\n- NLProlog weak unification formula [10]\n- Janus Python-Prolog interface [12]\n\nMedium Confidence (inference required):\n- MDL for NL-to-FOL (adapted from program synthesis)\n- Dynamic embedding approach (standard embeddings not context-conditioned)\n\nLow Confidence (limited investigation):\n- SUMO integration complexity\n- MML vs. MDL trade-offs for NL-to-FOL\n\n#### 6.3 Contradicting Evidence\n\n1. MDL vs. MML: MML outperforms MDL on unbalanced data [5], suggesting MML might be preferable if training data is limited.\n2. OpenCyc Defunct: Contradicts hypothesis's assumption of OpenCyc availability [6].\n3. Static vs. Dynamic Embeddings: Standard embeddings are not truly context-conditioned [11], contrary to hypothesis's 'dynamic LLM embeddings' claim.\n\n### 7. Recommendations\n\n1. Use MDL for translation selection with beam search (k=5-10)\n2. Replace OpenCyc with SUMO (via Owlready2) or implement simplified upper ontology\n3. Implement fuzzy unification based on NLProlog's weak unification with static embeddings + context concatenation\n4. Use Janus for SWI-Prolog - Python interfacing\n5. Cache embeddings for computational efficiency\n6. Evaluate on RuleTaker/CLUTRR for rigorous comparison\n\n### 8. Bibliography\n\n[1] Goal: Develop operational translation pipeline from text to FOL. User-provided context.\n\n[2] Reviewer Scope: Limit technical core to semantic technologies, logic programming, LLMs. User-provided context.\n\n[3] Sébastien Ferré. 'MADIL: An MDL-based Framework for Efficient Program Synthesis in the ARC Benchmark.' arXiv:2505.01081 (2025). https://arxiv.org/abs/2505.01081\n\n[4] Peter D. Grünwald. 'The Minimum Description Length Principle.' MIT Press (2007).\n\n[5] Ruben Sharma, Sebastijan Dumancic, Ross D. King, Andrew Cropper. 'Learning Logical Rules using Minimum Message Length.' arXiv:2508.06230 (2025). https://arxiv.org/abs/2508.06230\n\n[6] Mike Bergman. 'Fare Thee Well, OpenCyc.' AI3::Adaptive Information (April 2017). https://www.mkbergman.com/2034/fare-thee-well-opencyc/\n\n[7] Owlready2 documentation. 'Welcome to Owlready2's documentation!' https://owlready2.readthedocs.io/\n\n[8] Upper ontology Wikipedia page. https://en.wikipedia.org/wiki/Upper_ontology\n\n[9] NLTK WordNet documentation. https://www.nltk.org/howto/wordnet.html\n\n[10] Leon Weber, Pasquale Minervini, Jannes Münchmeyer, Ulf Leser, Tim Rocktäschel. 'NLProlog: Reasoning with Weak Unification for Question Answering in Natural Language.' ACL 2019. arXiv:1906.06187. https://arxiv.org/abs/1906.06187\n\n[11] OpenAI Community. 'Is it possible to get context aware embeddings?' https://community.openai.com/t/is-it-possible-to-get-context-aware-embeddings/806379\n\n[12] Jan Wielemaker. 'SWI-Prolog Python interface (Janus).' SWI-Prolog Documentation. https://www.swi-prolog.org/pldoc/package/janus.html",
+  "sources": [
+    {
+      "index": 1,
+      "url": "User-provided context",
+      "title": "User original request for neuro-symbolic translation pipeline",
+      "summary": "Defines the goal: convert unstructured text to FOL, reason with Prolog, use LLMs for fuzzy unification. Target: ACL Knowledge Extraction track."
+    },
+    {
+      "index": 2,
+      "url": "User-provided context",
+      "title": "Reviewer Scope and Constraints",
+      "summary": "Limits technical core to semantic technologies, logic programming, ILP, LLMs. Requires comparison to neural baselines, hallucination reduction measurement."
+    },
+    {
+      "index": 3,
+      "url": "https://arxiv.org/abs/2505.01081",
+      "title": "MADIL: An MDL-based Framework for Efficient Program Synthesis in the ARC Benchmark",
+      "summary": "Introduces MDL-based AI framework for program synthesis. Provides exact MDL formula: L(M,E) = L(M) + L(E|M). Shows MDL search can find complex models in <1 min on single CPU."
+    },
+    {
+      "index": 4,
+      "url": "https://homepages.cwi.nl/~paulv/course-kc/mdlintro.pdf",
+      "title": "A Tutorial Introduction to the Minimum Description Length Principle",
+      "summary": "Comprehensive tutorial on MDL principle. Provides theoretical foundation for model selection via compression."
+    },
+    {
+      "index": 5,
+      "url": "https://arxiv.org/abs/2508.06230",
+      "title": "Learning Logical Rules using Minimum Message Length",
+      "summary": "Introduces Bayesian ILP approach using MML. Shows MML outperforms MDL on unbalanced data and few-shot learning. Provides MML cost function: C(h,E) = -log P(h) - log P(E|h)."
+    },
+    {
+      "index": 6,
+      "url": "https://www.mkbergman.com/2034/fare-thee-well-opencyc/",
+      "title": "Fare Thee Well, OpenCyc",
+      "summary": "Announces OpenCyc defunct since March 2017. Last version (4.0) had 239,000 concepts. Explains Cycorp retired it due to 'fragmentation' and confusion with other Cyc versions."
+    },
+    {
+      "index": 7,
+      "url": "https://owlready2.readthedocs.io/",
+      "title": "Owlready2 Documentation - Python Ontology Programming",
+      "summary": "Provides Python access to OWL 2.0 ontologies including SUMO. Supports loading, modifying, saving ontologies and reasoning via HermiT."
+    },
+    {
+      "index": 8,
+      "url": "https://en.wikipedia.org/wiki/Upper_ontology",
+      "title": "Upper Ontology - Wikipedia",
+      "summary": "Overview of upper ontologies including SUMO, DOLCE, OpenCyc. Discusses their role in providing general-purpose terms for domain-specific ontologies."
+    },
+    {
+      "index": 9,
+      "url": "https://www.nltk.org/howto/wordnet.html",
+      "title": "NLTK WordNet Howto",
+      "summary": "Documents Python access to WordNet lexicon. WordNet can provide semantic type information as alternative to formal upper ontologies."
+    },
+    {
+      "index": 10,
+      "url": "https://arxiv.org/abs/1906.06187",
+      "title": "NLProlog: Reasoning with Weak Unification for Question Answering in Natural Language",
+      "summary": "Introduces weak unification for Prolog using similarity function over pretrained embeddings. Provides exact formula: s1~θs2 = 1/2*(1 + cosine_similarity). Uses threshold λ=0.5. Achieves competitive QA results while providing interpretable proofs."
+    },
+    {
+      "index": 11,
+      "url": "https://community.openai.com/t/is-it-possible-to-get-context-aware-embeddings/806379",
+      "title": "OpenAI Community: Context-Aware Embeddings",
+      "summary": "Discusses limitations of current embedding APIs - they do not support true context-conditioned embeddings where same term has different embeddings based on document context."
+    },
+    {
+      "index": 12,
+      "url": "https://www.swi-prolog.org/pldoc/package/janus.html",
+      "title": "SWI-Prolog Python Interface (Janus)",
+      "summary": "Documents bi-directional interface between SWI-Prolog and Python. Enables calling Python from Prolog and vice versa. Latency ~1 μs. Supports embedding Python objects in Prolog."
+    }
+  ],
+  "follow_up_questions": [
+    "How does the MML approach (with explicit priors) compare to MDL for NL-to-FOL translation when training data is limited?",
+    "What is the exact computational complexity of MDL-based translation selection with beam search, and how does it scale with document length?",
+    "Can SUMO's type hierarchy be effectively mapped to FOL predicate signatures for semantic type checking, and what is the coverage on common NLP datasets?"
+  ],
+  "title": "MDL Formulation, OpenCyc Alternatives, and Fuzzy Unification for Neuro-Symbolic NL-to-FOL Translation",
+  "summary": "This research provides comprehensive implementation guidance for three core components of a neuro-symbolic NL-to-FOL translation pipeline: (1) MDL formulation for selecting among candidate translations, including exact formulas from MADIL and MML papers; (2) OpenCyc status investigation (defunct since 2017) with SUMO and simplified ontology alternatives; (3) Fuzzy unification implementation based on NLProlog's weak unification with embedding similarity, including Janus Python-Prolog interface details."
+}

@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "description": "Filtered datasets for neuro-symbolic FOL translation pipeline evaluation",
+    "total_examples": 5369,
+    "datasets": [
+      "folio",
+      "ruletaker",
+      "clutrr",
+      "custom"
+    ],
+    "selection_criteria": "Best 4 datasets based on: (1) FOLIO - has gold FOL, (2) RuleTaker - rule reasoning, (3) CLUTRR - relational reasoning, (4) Custom - real professional documents"
+  },
+  "datasets": [
+    {
+      "dataset": "folio",
+      "examples": [
+        {
+          "input": "All people who regularly drink coffee are dependent on caffeine.\nPeople either regularly drink coffee or joke about being addicted to caffeine.\nNo one who jokes about being addicted to caffeine is unaware that caffeine is a drug.\nRina is either a student and unaware that caffeine is a drug, or neither a student nor unaware that caffeine is a drug.\nIf Rina is not a person dependent on caffeine and a student, then Rina is either a person dependent on caffeine and a student, or neither a person dependent on caffeine nor a student. ",
+          "output": "Conclusion: Rina is a person who jokes about being addicted to caffeine or unaware that caffeine is a drug.\nLabel: True",
+          "metadata_dataset": "folio",
+          "metadata_has_gold_fol": true,
+          "metadata_label": "True",
+          "metadata_story_id": 406,
+          "metadata_gold_fol": [
+            "∀x (Drinks(x) → Dependent(x))",
+            "∀x (Drinks(x) ⊕ Jokes(x))",
+            "∀x (Jokes(x) → ¬Unaware(x))",
+            "(Student(rina) ∧ Unaware(rina)) ⊕ ¬(Student(rina) ∨ Unaware(rina))",
+            "¬(Dependent(rina) ∧ Student(rina)) → (Dependent(rina) ∧ Student(rina)) ⊕ ¬(Dependent(rina) ∨ Student(rina))"
+          ]
+        },
+        {
+          "input": "All people who regularly drink coffee are dependent on caffeine.\nPeople either regularly drink coffee or joke about being addicted to caffeine.\nNo one who jokes about being addicted to caffeine is unaware that caffeine is a drug.\nRina is either a student and unaware that caffeine is a drug, or neither a student nor unaware that caffeine is a drug.\nIf Rina is not a person dependent on caffeine and a student, then Rina is either a person dependent on caffeine and a student, or neither a person dependent on caffeine nor a student. ",
+          "output": "Conclusion: Rina is either a person who jokes about being addicted to caffeine or is unaware that caffeine is a drug.\nLabel: True",
+          "metadata_dataset": "folio",
+          "metadata_has_gold_fol": true,
+          "metadata_label": "True",
+          "metadata_story_id": 406,
+          "metadata_gold_fol": [
+            "∀x (Drinks(x) → Dependent(x))",
+            "∀x (Drinks(x) ⊕ Jokes(x))",
+            "∀x (Jokes(x) → ¬Unaware(x))",
+            "(Student(rina) ∧ Unaware(rina)) ⊕ ¬(Student(rina) ∨ Unaware(rina))",
+            "¬(Dependent(rina) ∧ Student(rina)) → (Dependent(rina) ∧ Student(rina)) ⊕ ¬(Dependent(rina) ∨ Student(rina))"
+          ]
+        },
+        {
+          "input": "All people who regularly drink coffee are dependent on caffeine.\nPeople either regularly drink coffee or joke about being addicted to caffeine.\nNo one who jokes about being addicted to caffeine is unaware that caffeine is a drug.\nRina is either a student and unaware that caffeine is a drug, or neither a student nor unaware that caffeine is a drug.\nIf Rina is not a person dependent on caffeine and a student, then Rina is either a person dependent on caffeine and a student, or neither a person dependent on caffeine nor a student. ",
+          "output": "Conclusion: Rina is either a person who regularly drinks coffee or a person who is unaware that caffeine is a drug.\nLabel: False",
+          "metadata_dataset": "folio",
+          "metadata_has_gold_fol": true,
+          "metadata_label": "False",
+          "metadata_story_id": 406,
+          "metadata_gold_fol": [
+            "∀x (Drinks(x) → Dependent(x))",
+            "∀x (Drinks(x) ⊕ Jokes(x))",
+            "∀x (Jokes(x) → ¬Unaware(x))",
+            "(Student(rina) ∧ Unaware(rina)) ⊕ ¬(Student(rina) ∨ Unaware(rina))",
+            "¬(Dependent(rina) ∧ Student(rina)) → (Dependent(rina) ∧ Student(rina)) ⊕ ¬(Dependent(rina) ∨ Student(rina))"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "ruletaker",
+      "examples": [
+        {
+          "input": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.",
+          "output": "Question: Bob is kind.\nAnswer: entailment",
+          "metadata_dataset": "ruletaker",
+          "metadata_question": "Bob is kind.",
+          "metadata_label": "entailment",
+          "metadata_depth": "depth-1"
+        },
+        {
+          "input": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.",
+          "output": "Question: Dave is not smart.\nAnswer: not entailment",
+          "metadata_dataset": "ruletaker",
+          "metadata_question": "Dave is not smart.",
+          "metadata_label": "not entailment",
+          "metadata_depth": "depth-1"
+        },
+        {
+          "input": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.",
+          "output": "Question: Bob is not smart.\nAnswer: entailment",
+          "metadata_dataset": "ruletaker",
+          "metadata_question": "Bob is not smart.",
+          "metadata_label": "entailment",
+          "metadata_depth": "depth-1"
+        }
+      ]
+    },
+    {
+      "dataset": "clutrr",
+      "examples": [
+        {
+          "input": "[Herman] asked his son, [James], to go grocery shopping for him. [James] was busy and sent his wife, [Rosalee], instead.",
+          "output": "Query: ('Herman', 'Rosalee')\nTarget: daughter-in-law",
+          "metadata_dataset": "clutrr",
+          "metadata_query": "('Herman', 'Rosalee')",
+          "metadata_target": "daughter-in-law",
+          "metadata_has_story_edges": true
+        },
+        {
+          "input": "[Stephanie] and her brother [Herman] are playing the opening game. [Herman]'s son [Guy] is going to watch them.",
+          "output": "Query: ('Stephanie', 'Guy')\nTarget: nephew",
+          "metadata_dataset": "clutrr",
+          "metadata_query": "('Stephanie', 'Guy')",
+          "metadata_target": "nephew",
+          "metadata_has_story_edges": true
+        },
+        {
+          "input": "[Constance] adores her daughter [Mary]. [Mary] loves her very much, too. [Constance] and her daughter [Kelly] went to church. They were both very religious.",
+          "output": "Query: ('Mary', 'Kelly')\nTarget: granddaughter",
+          "metadata_dataset": "clutrr",
+          "metadata_query": "('Mary', 'Kelly')",
+          "metadata_target": "granddaughter",
+          "metadata_has_story_edges": true
+        }
+      ]
+    },
+    {
+      "dataset": "custom",
+      "examples": [
+        {
+          "input": "All employees who work more than 40 hours per week are entitled to overtime pay. John works 45 hours per week. ABC Corp employs John.",
+          "output": "Gold FOL:\nentitled_to_overtime(X) :- works_hours(X, H), H > 40.\nworks_hours(john, 45).\nemploys(abc_corp, john).\n?- entitled_to_overtime(john).",
+          "metadata_dataset": "custom",
+          "metadata_document_type": "legal_clause",
+          "metadata_ontology_grounded": true,
+          "metadata_predicates_used": [
+            "entitled_to_overtime/1",
+            "works_hours/2",
+            "employs/2"
+          ]
+        },
+        {
+          "input": "No person shall operate a vehicle without a valid license. Michael is a person. Michael operated a vehicle. Michael does not have a valid license.",
+          "output": "Gold FOL:\nillegal(X) :- person(X), operated_vehicle(X), \\+ has_valid_license(X).\nperson(michael).\noperated_vehicle(michael).\n\\+ has_valid_license(michael).\n?- illegal(michael).",
+          "metadata_dataset": "custom",
+          "metadata_document_type": "legal_clause",
+          "metadata_ontology_grounded": true,
+          "metadata_predicates_used": [
+            "illegal/1",
+            "person/1",
+            "operated_vehicle/1",
+            "has_valid_license/1"
+          ]
+        },
+        {
+          "input": "Apple Inc. acquired Beats Electronics in 2014. Apple Inc. is a technology company. Beats Electronics was a headphone manufacturer. The acquisition price was 3 billion dollars.",
+          "output": "Gold FOL:\nacquired(X, Y, Year) :- company(X), company(Y), acquisition_year(X, Y, Year).\ncompany(apple_inc).\ncompany(beats_electronics).\nacquisition_year(apple_inc, beats_electronics, 2014).\nacquisition_price(apple_inc, beats_electronics, 3000000000).\n?- acquired(apple_inc, beats_electronics, 2014).",
+          "metadata_dataset": "custom",
+          "metadata_document_type": "news_snippet",
+          "metadata_ontology_grounded": true,
+          "metadata_predicates_used": [
+            "acquired/3",
+            "company/1",
+            "acquisition_year/3",
+            "acquisition_price/3"
+          ]
+        }
+      ]
+    }
+  ]
+}

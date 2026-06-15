@@ -1,0 +1,20 @@
+=== Reasoning Trace ===
+Step 1: fact: person(Alice)
+  Substitution: {}
+  Confidence: 1.00
+  Explanation: Given fact from text
+Step 2: fact: likes(Alice, Bob)
+  Substitution: {}
+  Confidence: 1.00
+  Explanation: Given fact from text
+Step 3: fact: person(Bob)
+  Substitution: {}
+  Confidence: 1.00
+  Explanation: Given fact from text
+Step 4: fact: someone(If, likes)
+  Substitution: {}
+  Confidence: 1.00
+  Explanation: Given fact from text
+
+Conclusion: unknown
+Overall Confidence: 0.80

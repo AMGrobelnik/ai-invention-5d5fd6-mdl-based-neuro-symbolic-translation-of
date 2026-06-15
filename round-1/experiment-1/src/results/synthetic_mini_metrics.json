@@ -1,0 +1,7 @@
+{
+  "syntactic_correctness": 1.0,
+  "semantic_faithfulness": 0.0,
+  "hallucination_rate": 0.0,
+  "precision_atomic": 0.0,
+  "recall_atomic": 0.0
+}

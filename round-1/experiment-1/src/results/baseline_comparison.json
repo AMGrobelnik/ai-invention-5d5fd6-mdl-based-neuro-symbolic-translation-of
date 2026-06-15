@@ -1,0 +1,219 @@
+{
+  "our_pipeline": [
+    {
+      "document_id": "synthetic_1",
+      "original_text": "Alice is a person. Alice likes Bob. Bob is a person. If someone likes a person, they are friends.",
+      "candidates": [
+        {
+          "fol_code": "person(Alice)\nlikes(Alice, Bob)\nperson(Bob)\nsomeone(If, likes)",
+          "confidence": 0.9,
+          "explanation": "Fallback translation",
+          "mdl_score": 15.272727272727273,
+          "type_check_passed": false,
+          "syntax_valid": true
+        },
+        {
+          "fol_code": "person(alice)\nlikes(alice, bob)\nperson(bob)\nsomeone(if, likes)",
+          "confidence": 0.8,
+          "explanation": "Fallback translation (lowercase)",
+          "mdl_score": 15.272727272727273,
+          "type_check_passed": false,
+          "syntax_valid": true
+        },
+        {
+          "fol_code": "forall(X, person(Alice))\nforall(X, likes(Alice, Bob))\nforall(X, person(Bob))\nforall(X, someone(If, likes))",
+          "confidence": 0.7,
+          "explanation": "Fallback with quantifiers",
+          "mdl_score": 37.69230769230769,
+          "type_check_passed": false,
+          "syntax_valid": true
+        }
+      ],
+      "selected_fol": "person(Alice)\nlikes(Alice, Bob)\nperson(Bob)\nsomeone(If, likes)",
+      "ontology_validation": {
+        "type_check": false,
+        "syntax_valid": true
+      },
+      "reasoning_trace": {
+        "steps": [
+          {
+            "step_id": 1,
+            "rule": "fact: person(Alice)",
+            "substitution": {},
+            "confidence": 1.0,
+            "explanation": "Given fact from text"
+          },
+          {
+            "step_id": 2,
+            "rule": "fact: likes(Alice, Bob)",
+            "substitution": {},
+            "confidence": 1.0,
+            "explanation": "Given fact from text"
+          },
+          {
+            "step_id": 3,
+            "rule": "fact: person(Bob)",
+            "substitution": {},
+            "confidence": 1.0,
+            "explanation": "Given fact from text"
+          },
+          {
+            "step_id": 4,
+            "rule": "fact: someone(If, likes)",
+            "substitution": {},
+            "confidence": 1.0,
+            "explanation": "Given fact from text"
+          }
+        ],
+        "conclusion": "unknown",
+        "confidence": 0.8
+      },
+      "answer": null,
+      "hallucination_score": null,
+      "metrics": {
+        "runtime": 0.017436742782592773
+      }
+    },
+    {
+      "document_id": "synthetic_2",
+      "original_text": "Cats are animals. Animals need food. Whiskers is a cat.",
+      "candidates": [
+        {
+          "fol_code": "are(Cats, animals)\nneed(Animals, food)\ncat(Whiskers)",
+          "confidence": 0.9,
+          "explanation": "Fallback translation",
+          "mdl_score": 11.11111111111111,
+          "type_check_passed": false,
+          "syntax_valid": true
+        },
+        {
+          "fol_code": "are(cats, animals)\nneed(animals, food)\ncat(whiskers)",
+          "confidence": 0.8,
+          "explanation": "Fallback translation (lowercase)",
+          "mdl_score": 11.11111111111111,
+          "type_check_passed": false,
+          "syntax_valid": true
+        },
+        {
+          "fol_code": "forall(X, are(Cats, animals))\nforall(X, need(Animals, food))\nforall(X, cat(Whiskers))",
+          "confidence": 0.7,
+          "explanation": "Fallback with quantifiers",
+          "mdl_score": 28.31818181818182,
+          "type_check_passed": false,
+          "syntax_valid": true
+        }
+      ],
+      "selected_fol": "are(Cats, animals)\nneed(Animals, food)\ncat(Whiskers)",
+      "ontology_validation": {
+        "type_check": false,
+        "syntax_valid": true
+      },
+      "reasoning_trace": {
+        "steps": [
+          {
+            "step_id": 1,
+            "rule": "fact: are(Cats, animals)",
+            "substitution": {},
+            "confidence": 1.0,
+            "explanation": "Given fact from text"
+          },
+          {
+            "step_id": 2,
+            "rule": "fact: need(Animals, food)",
+            "substitution": {},
+            "confidence": 1.0,
+            "explanation": "Given fact from text"
+          },
+          {
+            "step_id": 3,
+            "rule": "fact: cat(Whiskers)",
+            "substitution": {},
+            "confidence": 1.0,
+            "explanation": "Given fact from text"
+          }
+        ],
+        "conclusion": "unknown",
+        "confidence": 0.8
+      },
+      "answer": null,
+      "hallucination_score": null,
+      "metrics": {
+        "runtime": 0.014556884765625
+      }
+    },
+    {
+      "document_id": "synthetic_3",
+      "original_text": "Every human is mortal. Socrates is a human.",
+      "candidates": [
+        {
+          "fol_code": "human(Every, is)\nhuman(Socrates)",
+          "confidence": 0.9,
+          "explanation": "Fallback translation",
+          "mdl_score": 8.166666666666668,
+          "type_check_passed": true,
+          "syntax_valid": true
+        },
+        {
+          "fol_code": "human(every, is)\nhuman(socrates)",
+          "confidence": 0.8,
+          "explanation": "Fallback translation (lowercase)",
+          "mdl_score": 8.166666666666668,
+          "type_check_passed": true,
+          "syntax_valid": true
+        },
+        {
+          "fol_code": "forall(X, human(Every, is))\nforall(X, human(Socrates))",
+          "confidence": 0.7,
+          "explanation": "Fallback with quantifiers",
+          "mdl_score": 20.0,
+          "type_check_passed": false,
+          "syntax_valid": true
+        }
+      ],
+      "selected_fol": "human(Every, is)\nhuman(Socrates)",
+      "ontology_validation": {
+        "type_check": true,
+        "syntax_valid": true
+      },
+      "reasoning_trace": {
+        "steps": [
+          {
+            "step_id": 1,
+            "rule": "fact: human(Every, is)",
+            "substitution": {},
+            "confidence": 1.0,
+            "explanation": "Given fact from text"
+          },
+          {
+            "step_id": 2,
+            "rule": "fact: human(Socrates)",
+            "substitution": {},
+            "confidence": 1.0,
+            "explanation": "Given fact from text"
+          }
+        ],
+        "conclusion": "unknown",
+        "confidence": 0.8
+      },
+      "answer": null,
+      "hallucination_score": null,
+      "metrics": {
+        "runtime": 0.01517939567565918
+      }
+    }
+  ],
+  "baseline_raw_llm": [
+    {
+      "id": "synthetic_1",
+      "fol": "person(Alice)\nlikes(Alice, Bob)\nperson(Bob)\nsomeone(If, likes)"
+    },
+    {
+      "id": "synthetic_2",
+      "fol": "are(Cats, animals)\nneed(Animals, food)\ncat(Whiskers)"
+    },
+    {
+      "id": "synthetic_3",
+      "fol": "human(Every, is)\nhuman(Socrates)"
+    }
+  ]
+}

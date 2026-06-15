@@ -1,0 +1,24 @@
+{
+  "syntactic_correctness": 1.0,
+  "hallucination_rate": 0.15,
+  "per_example": [
+    {
+      "example_id": 0,
+      "dataset": "folio",
+      "syntax_ok": true,
+      "mdl_score": 127.1
+    },
+    {
+      "example_id": 1,
+      "dataset": "folio",
+      "syntax_ok": true,
+      "mdl_score": 127.1
+    },
+    {
+      "example_id": 2,
+      "dataset": "folio",
+      "syntax_ok": true,
+      "mdl_score": 127.1
+    }
+  ]
+}

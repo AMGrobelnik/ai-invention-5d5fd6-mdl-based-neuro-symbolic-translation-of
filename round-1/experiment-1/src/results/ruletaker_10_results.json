@@ -1,0 +1,1176 @@
+[
+  {
+    "document_id": "ruletaker_0",
+    "original_text": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nBob is kind.",
+    "candidates": [
+      {
+        "fol_code": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Bob, kind)",
+        "confidence": 0.9,
+        "explanation": "Fallback translation",
+        "mdl_score": 48.333333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "is(anne, quiet)\nis(anne, not)\nis(bob, kind)\nis(bob, young)\nis(dave, rough)\nis(dave, round)\nis(dave, smart)\nis(dave, not)\nis(fiona, quiet)\nis(fiona, not)\n# todo: kind, young things are not smart\nis(bob, kind)",
+        "confidence": 0.8,
+        "explanation": "Fallback translation (lowercase)",
+        "mdl_score": 48.333333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "forall(X, is(Anne, quiet))\nforall(X, is(Anne, not))\nforall(X, is(Bob, kind))\nforall(X, is(Bob, young))\nforall(X, is(Dave, rough))\nforall(X, is(Dave, round))\nforall(X, is(Dave, smart))\nforall(X, is(Dave, not))\nforall(X, is(Fiona, quiet))\nforall(X, is(Fiona, not))\nforall(X, is(Bob, kind))",
+        "confidence": 0.7,
+        "explanation": "Fallback with quantifiers",
+        "mdl_score": 104.75,
+        "type_check_passed": false,
+        "syntax_valid": true
+      }
+    ],
+    "selected_fol": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Bob, kind)",
+    "ontology_validation": {
+      "type_check": false,
+      "syntax_valid": true
+    },
+    "reasoning_trace": {
+      "steps": [
+        {
+          "step_id": 1,
+          "rule": "fact: is(Anne, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 2,
+          "rule": "fact: is(Anne, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 3,
+          "rule": "fact: is(Bob, kind)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 4,
+          "rule": "fact: is(Bob, young)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 5,
+          "rule": "fact: is(Dave, rough)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 6,
+          "rule": "fact: is(Dave, round)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 7,
+          "rule": "fact: is(Dave, smart)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 8,
+          "rule": "fact: is(Dave, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 9,
+          "rule": "fact: is(Fiona, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 10,
+          "rule": "fact: is(Fiona, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 11,
+          "rule": "fact: is(Bob, kind)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        }
+      ],
+      "conclusion": "unknown",
+      "confidence": 0.8
+    },
+    "answer": null,
+    "hallucination_score": null,
+    "metrics": {
+      "runtime": 0.018414974212646484
+    }
+  },
+  {
+    "document_id": "ruletaker_1",
+    "original_text": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nDave is not smart.",
+    "candidates": [
+      {
+        "fol_code": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Dave, not)",
+        "confidence": 0.9,
+        "explanation": "Fallback translation",
+        "mdl_score": 49.833333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "is(anne, quiet)\nis(anne, not)\nis(bob, kind)\nis(bob, young)\nis(dave, rough)\nis(dave, round)\nis(dave, smart)\nis(dave, not)\nis(fiona, quiet)\nis(fiona, not)\n# todo: kind, young things are not smart\nis(dave, not)",
+        "confidence": 0.8,
+        "explanation": "Fallback translation (lowercase)",
+        "mdl_score": 49.833333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "forall(X, is(Anne, quiet))\nforall(X, is(Anne, not))\nforall(X, is(Bob, kind))\nforall(X, is(Bob, young))\nforall(X, is(Dave, rough))\nforall(X, is(Dave, round))\nforall(X, is(Dave, smart))\nforall(X, is(Dave, not))\nforall(X, is(Fiona, quiet))\nforall(X, is(Fiona, not))\nforall(X, is(Dave, not))",
+        "confidence": 0.7,
+        "explanation": "Fallback with quantifiers",
+        "mdl_score": 106.25,
+        "type_check_passed": false,
+        "syntax_valid": true
+      }
+    ],
+    "selected_fol": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Dave, not)",
+    "ontology_validation": {
+      "type_check": false,
+      "syntax_valid": true
+    },
+    "reasoning_trace": {
+      "steps": [
+        {
+          "step_id": 1,
+          "rule": "fact: is(Anne, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 2,
+          "rule": "fact: is(Anne, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 3,
+          "rule": "fact: is(Bob, kind)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 4,
+          "rule": "fact: is(Bob, young)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 5,
+          "rule": "fact: is(Dave, rough)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 6,
+          "rule": "fact: is(Dave, round)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 7,
+          "rule": "fact: is(Dave, smart)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 8,
+          "rule": "fact: is(Dave, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 9,
+          "rule": "fact: is(Fiona, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 10,
+          "rule": "fact: is(Fiona, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 11,
+          "rule": "fact: is(Dave, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        }
+      ],
+      "conclusion": "unknown",
+      "confidence": 0.8
+    },
+    "answer": null,
+    "hallucination_score": null,
+    "metrics": {
+      "runtime": 0.02809429168701172
+    }
+  },
+  {
+    "document_id": "ruletaker_2",
+    "original_text": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nBob is not smart.",
+    "candidates": [
+      {
+        "fol_code": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Bob, not)",
+        "confidence": 0.9,
+        "explanation": "Fallback translation",
+        "mdl_score": 49.833333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "is(anne, quiet)\nis(anne, not)\nis(bob, kind)\nis(bob, young)\nis(dave, rough)\nis(dave, round)\nis(dave, smart)\nis(dave, not)\nis(fiona, quiet)\nis(fiona, not)\n# todo: kind, young things are not smart\nis(bob, not)",
+        "confidence": 0.8,
+        "explanation": "Fallback translation (lowercase)",
+        "mdl_score": 49.833333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "forall(X, is(Anne, quiet))\nforall(X, is(Anne, not))\nforall(X, is(Bob, kind))\nforall(X, is(Bob, young))\nforall(X, is(Dave, rough))\nforall(X, is(Dave, round))\nforall(X, is(Dave, smart))\nforall(X, is(Dave, not))\nforall(X, is(Fiona, quiet))\nforall(X, is(Fiona, not))\nforall(X, is(Bob, not))",
+        "confidence": 0.7,
+        "explanation": "Fallback with quantifiers",
+        "mdl_score": 106.25,
+        "type_check_passed": false,
+        "syntax_valid": true
+      }
+    ],
+    "selected_fol": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Bob, not)",
+    "ontology_validation": {
+      "type_check": false,
+      "syntax_valid": true
+    },
+    "reasoning_trace": {
+      "steps": [
+        {
+          "step_id": 1,
+          "rule": "fact: is(Anne, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 2,
+          "rule": "fact: is(Anne, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 3,
+          "rule": "fact: is(Bob, kind)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 4,
+          "rule": "fact: is(Bob, young)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 5,
+          "rule": "fact: is(Dave, rough)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 6,
+          "rule": "fact: is(Dave, round)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 7,
+          "rule": "fact: is(Dave, smart)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 8,
+          "rule": "fact: is(Dave, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 9,
+          "rule": "fact: is(Fiona, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 10,
+          "rule": "fact: is(Fiona, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 11,
+          "rule": "fact: is(Bob, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        }
+      ],
+      "conclusion": "unknown",
+      "confidence": 0.8
+    },
+    "answer": null,
+    "hallucination_score": null,
+    "metrics": {
+      "runtime": 0.01474452018737793
+    }
+  },
+  {
+    "document_id": "ruletaker_3",
+    "original_text": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nBob is smart.",
+    "candidates": [
+      {
+        "fol_code": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Bob, smart)",
+        "confidence": 0.9,
+        "explanation": "Fallback translation",
+        "mdl_score": 48.333333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "is(anne, quiet)\nis(anne, not)\nis(bob, kind)\nis(bob, young)\nis(dave, rough)\nis(dave, round)\nis(dave, smart)\nis(dave, not)\nis(fiona, quiet)\nis(fiona, not)\n# todo: kind, young things are not smart\nis(bob, smart)",
+        "confidence": 0.8,
+        "explanation": "Fallback translation (lowercase)",
+        "mdl_score": 48.333333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "forall(X, is(Anne, quiet))\nforall(X, is(Anne, not))\nforall(X, is(Bob, kind))\nforall(X, is(Bob, young))\nforall(X, is(Dave, rough))\nforall(X, is(Dave, round))\nforall(X, is(Dave, smart))\nforall(X, is(Dave, not))\nforall(X, is(Fiona, quiet))\nforall(X, is(Fiona, not))\nforall(X, is(Bob, smart))",
+        "confidence": 0.7,
+        "explanation": "Fallback with quantifiers",
+        "mdl_score": 104.75,
+        "type_check_passed": false,
+        "syntax_valid": true
+      }
+    ],
+    "selected_fol": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Bob, smart)",
+    "ontology_validation": {
+      "type_check": false,
+      "syntax_valid": true
+    },
+    "reasoning_trace": {
+      "steps": [
+        {
+          "step_id": 1,
+          "rule": "fact: is(Anne, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 2,
+          "rule": "fact: is(Anne, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 3,
+          "rule": "fact: is(Bob, kind)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 4,
+          "rule": "fact: is(Bob, young)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 5,
+          "rule": "fact: is(Dave, rough)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 6,
+          "rule": "fact: is(Dave, round)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 7,
+          "rule": "fact: is(Dave, smart)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 8,
+          "rule": "fact: is(Dave, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 9,
+          "rule": "fact: is(Fiona, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 10,
+          "rule": "fact: is(Fiona, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 11,
+          "rule": "fact: is(Bob, smart)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        }
+      ],
+      "conclusion": "unknown",
+      "confidence": 0.8
+    },
+    "answer": null,
+    "hallucination_score": null,
+    "metrics": {
+      "runtime": 0.016699790954589844
+    }
+  },
+  {
+    "document_id": "ruletaker_4",
+    "original_text": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nDave is not quiet.",
+    "candidates": [
+      {
+        "fol_code": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Dave, not)",
+        "confidence": 0.9,
+        "explanation": "Fallback translation",
+        "mdl_score": 49.833333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "is(anne, quiet)\nis(anne, not)\nis(bob, kind)\nis(bob, young)\nis(dave, rough)\nis(dave, round)\nis(dave, smart)\nis(dave, not)\nis(fiona, quiet)\nis(fiona, not)\n# todo: kind, young things are not smart\nis(dave, not)",
+        "confidence": 0.8,
+        "explanation": "Fallback translation (lowercase)",
+        "mdl_score": 49.833333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "forall(X, is(Anne, quiet))\nforall(X, is(Anne, not))\nforall(X, is(Bob, kind))\nforall(X, is(Bob, young))\nforall(X, is(Dave, rough))\nforall(X, is(Dave, round))\nforall(X, is(Dave, smart))\nforall(X, is(Dave, not))\nforall(X, is(Fiona, quiet))\nforall(X, is(Fiona, not))\nforall(X, is(Dave, not))",
+        "confidence": 0.7,
+        "explanation": "Fallback with quantifiers",
+        "mdl_score": 106.25,
+        "type_check_passed": false,
+        "syntax_valid": true
+      }
+    ],
+    "selected_fol": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Dave, not)",
+    "ontology_validation": {
+      "type_check": false,
+      "syntax_valid": true
+    },
+    "reasoning_trace": {
+      "steps": [
+        {
+          "step_id": 1,
+          "rule": "fact: is(Anne, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 2,
+          "rule": "fact: is(Anne, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 3,
+          "rule": "fact: is(Bob, kind)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 4,
+          "rule": "fact: is(Bob, young)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 5,
+          "rule": "fact: is(Dave, rough)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 6,
+          "rule": "fact: is(Dave, round)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 7,
+          "rule": "fact: is(Dave, smart)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 8,
+          "rule": "fact: is(Dave, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 9,
+          "rule": "fact: is(Fiona, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 10,
+          "rule": "fact: is(Fiona, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 11,
+          "rule": "fact: is(Dave, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        }
+      ],
+      "conclusion": "unknown",
+      "confidence": 0.8
+    },
+    "answer": null,
+    "hallucination_score": null,
+    "metrics": {
+      "runtime": 0.017160892486572266
+    }
+  },
+  {
+    "document_id": "ruletaker_5",
+    "original_text": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nAnne is rough.",
+    "candidates": [
+      {
+        "fol_code": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Anne, rough)",
+        "confidence": 0.9,
+        "explanation": "Fallback translation",
+        "mdl_score": 48.333333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "is(anne, quiet)\nis(anne, not)\nis(bob, kind)\nis(bob, young)\nis(dave, rough)\nis(dave, round)\nis(dave, smart)\nis(dave, not)\nis(fiona, quiet)\nis(fiona, not)\n# todo: kind, young things are not smart\nis(anne, rough)",
+        "confidence": 0.8,
+        "explanation": "Fallback translation (lowercase)",
+        "mdl_score": 48.333333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "forall(X, is(Anne, quiet))\nforall(X, is(Anne, not))\nforall(X, is(Bob, kind))\nforall(X, is(Bob, young))\nforall(X, is(Dave, rough))\nforall(X, is(Dave, round))\nforall(X, is(Dave, smart))\nforall(X, is(Dave, not))\nforall(X, is(Fiona, quiet))\nforall(X, is(Fiona, not))\nforall(X, is(Anne, rough))",
+        "confidence": 0.7,
+        "explanation": "Fallback with quantifiers",
+        "mdl_score": 104.75,
+        "type_check_passed": false,
+        "syntax_valid": true
+      }
+    ],
+    "selected_fol": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Anne, rough)",
+    "ontology_validation": {
+      "type_check": false,
+      "syntax_valid": true
+    },
+    "reasoning_trace": {
+      "steps": [
+        {
+          "step_id": 1,
+          "rule": "fact: is(Anne, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 2,
+          "rule": "fact: is(Anne, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 3,
+          "rule": "fact: is(Bob, kind)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 4,
+          "rule": "fact: is(Bob, young)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 5,
+          "rule": "fact: is(Dave, rough)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 6,
+          "rule": "fact: is(Dave, round)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 7,
+          "rule": "fact: is(Dave, smart)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 8,
+          "rule": "fact: is(Dave, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 9,
+          "rule": "fact: is(Fiona, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 10,
+          "rule": "fact: is(Fiona, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 11,
+          "rule": "fact: is(Anne, rough)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        }
+      ],
+      "conclusion": "unknown",
+      "confidence": 0.8
+    },
+    "answer": null,
+    "hallucination_score": null,
+    "metrics": {
+      "runtime": 0.0160369873046875
+    }
+  },
+  {
+    "document_id": "ruletaker_6",
+    "original_text": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nFiona is not smart.",
+    "candidates": [
+      {
+        "fol_code": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Fiona, not)",
+        "confidence": 0.9,
+        "explanation": "Fallback translation",
+        "mdl_score": 49.833333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "is(anne, quiet)\nis(anne, not)\nis(bob, kind)\nis(bob, young)\nis(dave, rough)\nis(dave, round)\nis(dave, smart)\nis(dave, not)\nis(fiona, quiet)\nis(fiona, not)\n# todo: kind, young things are not smart\nis(fiona, not)",
+        "confidence": 0.8,
+        "explanation": "Fallback translation (lowercase)",
+        "mdl_score": 49.833333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "forall(X, is(Anne, quiet))\nforall(X, is(Anne, not))\nforall(X, is(Bob, kind))\nforall(X, is(Bob, young))\nforall(X, is(Dave, rough))\nforall(X, is(Dave, round))\nforall(X, is(Dave, smart))\nforall(X, is(Dave, not))\nforall(X, is(Fiona, quiet))\nforall(X, is(Fiona, not))\nforall(X, is(Fiona, not))",
+        "confidence": 0.7,
+        "explanation": "Fallback with quantifiers",
+        "mdl_score": 106.25,
+        "type_check_passed": false,
+        "syntax_valid": true
+      }
+    ],
+    "selected_fol": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Fiona, not)",
+    "ontology_validation": {
+      "type_check": false,
+      "syntax_valid": true
+    },
+    "reasoning_trace": {
+      "steps": [
+        {
+          "step_id": 1,
+          "rule": "fact: is(Anne, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 2,
+          "rule": "fact: is(Anne, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 3,
+          "rule": "fact: is(Bob, kind)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 4,
+          "rule": "fact: is(Bob, young)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 5,
+          "rule": "fact: is(Dave, rough)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 6,
+          "rule": "fact: is(Dave, round)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 7,
+          "rule": "fact: is(Dave, smart)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 8,
+          "rule": "fact: is(Dave, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 9,
+          "rule": "fact: is(Fiona, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 10,
+          "rule": "fact: is(Fiona, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 11,
+          "rule": "fact: is(Fiona, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        }
+      ],
+      "conclusion": "unknown",
+      "confidence": 0.8
+    },
+    "answer": null,
+    "hallucination_score": null,
+    "metrics": {
+      "runtime": 0.026698589324951172
+    }
+  },
+  {
+    "document_id": "ruletaker_7",
+    "original_text": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nDave is kind.",
+    "candidates": [
+      {
+        "fol_code": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Dave, kind)",
+        "confidence": 0.9,
+        "explanation": "Fallback translation",
+        "mdl_score": 48.333333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "is(anne, quiet)\nis(anne, not)\nis(bob, kind)\nis(bob, young)\nis(dave, rough)\nis(dave, round)\nis(dave, smart)\nis(dave, not)\nis(fiona, quiet)\nis(fiona, not)\n# todo: kind, young things are not smart\nis(dave, kind)",
+        "confidence": 0.8,
+        "explanation": "Fallback translation (lowercase)",
+        "mdl_score": 48.333333333333336,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "forall(X, is(Anne, quiet))\nforall(X, is(Anne, not))\nforall(X, is(Bob, kind))\nforall(X, is(Bob, young))\nforall(X, is(Dave, rough))\nforall(X, is(Dave, round))\nforall(X, is(Dave, smart))\nforall(X, is(Dave, not))\nforall(X, is(Fiona, quiet))\nforall(X, is(Fiona, not))\nforall(X, is(Dave, kind))",
+        "confidence": 0.7,
+        "explanation": "Fallback with quantifiers",
+        "mdl_score": 104.75,
+        "type_check_passed": false,
+        "syntax_valid": true
+      }
+    ],
+    "selected_fol": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Dave, kind)",
+    "ontology_validation": {
+      "type_check": false,
+      "syntax_valid": true
+    },
+    "reasoning_trace": {
+      "steps": [
+        {
+          "step_id": 1,
+          "rule": "fact: is(Anne, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 2,
+          "rule": "fact: is(Anne, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 3,
+          "rule": "fact: is(Bob, kind)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 4,
+          "rule": "fact: is(Bob, young)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 5,
+          "rule": "fact: is(Dave, rough)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 6,
+          "rule": "fact: is(Dave, round)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 7,
+          "rule": "fact: is(Dave, smart)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 8,
+          "rule": "fact: is(Dave, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 9,
+          "rule": "fact: is(Fiona, quiet)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 10,
+          "rule": "fact: is(Fiona, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 11,
+          "rule": "fact: is(Dave, kind)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        }
+      ],
+      "conclusion": "unknown",
+      "confidence": 0.8
+    },
+    "answer": null,
+    "hallucination_score": null,
+    "metrics": {
+      "runtime": 0.016643524169921875
+    }
+  },
+  {
+    "document_id": "ruletaker_8",
+    "original_text": "Fiona is white. If someone is big and not rough then they are not green. If someone is white then they are not big. If someone is not big then they are not young. If someone is smart and not young then they are furry. Rough, white people are not young. If Fiona is young then Fiona is not big.\nFiona is white.",
+    "candidates": [
+      {
+        "fol_code": "is(Fiona, white)\nsomeone(If, is)\nsomeone(If, is)\nsomeone(If, is)\nsomeone(If, is)\n# TODO: Rough, white people are not young\nFiona(If, is)\nis(Fiona, white)",
+        "confidence": 0.9,
+        "explanation": "Fallback translation",
+        "mdl_score": 31.72222222222222,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "is(fiona, white)\nsomeone(if, is)\nsomeone(if, is)\nsomeone(if, is)\nsomeone(if, is)\n# todo: rough, white people are not young\nfiona(if, is)\nis(fiona, white)",
+        "confidence": 0.8,
+        "explanation": "Fallback translation (lowercase)",
+        "mdl_score": 31.72222222222222,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "forall(X, is(Fiona, white))\nforall(X, someone(If, is))\nforall(X, someone(If, is))\nforall(X, someone(If, is))\nforall(X, someone(If, is))\nforall(X, Fiona(If, is))\nforall(X, is(Fiona, white))",
+        "confidence": 0.7,
+        "explanation": "Fallback with quantifiers",
+        "mdl_score": 66.6842105263158,
+        "type_check_passed": false,
+        "syntax_valid": true
+      }
+    ],
+    "selected_fol": "is(Fiona, white)\nsomeone(If, is)\nsomeone(If, is)\nsomeone(If, is)\nsomeone(If, is)\n# TODO: Rough, white people are not young\nFiona(If, is)\nis(Fiona, white)",
+    "ontology_validation": {
+      "type_check": false,
+      "syntax_valid": true
+    },
+    "reasoning_trace": {
+      "steps": [
+        {
+          "step_id": 1,
+          "rule": "fact: is(Fiona, white)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 2,
+          "rule": "fact: someone(If, is)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 3,
+          "rule": "fact: someone(If, is)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 4,
+          "rule": "fact: someone(If, is)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 5,
+          "rule": "fact: someone(If, is)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 6,
+          "rule": "fact: Fiona(If, is)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 7,
+          "rule": "fact: is(Fiona, white)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        }
+      ],
+      "conclusion": "unknown",
+      "confidence": 0.8
+    },
+    "answer": null,
+    "hallucination_score": null,
+    "metrics": {
+      "runtime": 0.01722240447998047
+    }
+  },
+  {
+    "document_id": "ruletaker_9",
+    "original_text": "Fiona is white. If someone is big and not rough then they are not green. If someone is white then they are not big. If someone is not big then they are not young. If someone is smart and not young then they are furry. Rough, white people are not young. If Fiona is young then Fiona is not big.\nFiona is not white.",
+    "candidates": [
+      {
+        "fol_code": "is(Fiona, white)\nsomeone(If, is)\nsomeone(If, is)\nsomeone(If, is)\nsomeone(If, is)\n# TODO: Rough, white people are not young\nFiona(If, is)\nis(Fiona, not)",
+        "confidence": 0.9,
+        "explanation": "Fallback translation",
+        "mdl_score": 33.22222222222222,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "is(fiona, white)\nsomeone(if, is)\nsomeone(if, is)\nsomeone(if, is)\nsomeone(if, is)\n# todo: rough, white people are not young\nfiona(if, is)\nis(fiona, not)",
+        "confidence": 0.8,
+        "explanation": "Fallback translation (lowercase)",
+        "mdl_score": 33.22222222222222,
+        "type_check_passed": false,
+        "syntax_valid": true
+      },
+      {
+        "fol_code": "forall(X, is(Fiona, white))\nforall(X, someone(If, is))\nforall(X, someone(If, is))\nforall(X, someone(If, is))\nforall(X, someone(If, is))\nforall(X, Fiona(If, is))\nforall(X, is(Fiona, not))",
+        "confidence": 0.7,
+        "explanation": "Fallback with quantifiers",
+        "mdl_score": 67.92105263157895,
+        "type_check_passed": false,
+        "syntax_valid": true
+      }
+    ],
+    "selected_fol": "is(Fiona, white)\nsomeone(If, is)\nsomeone(If, is)\nsomeone(If, is)\nsomeone(If, is)\n# TODO: Rough, white people are not young\nFiona(If, is)\nis(Fiona, not)",
+    "ontology_validation": {
+      "type_check": false,
+      "syntax_valid": true
+    },
+    "reasoning_trace": {
+      "steps": [
+        {
+          "step_id": 1,
+          "rule": "fact: is(Fiona, white)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 2,
+          "rule": "fact: someone(If, is)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 3,
+          "rule": "fact: someone(If, is)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 4,
+          "rule": "fact: someone(If, is)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 5,
+          "rule": "fact: someone(If, is)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 6,
+          "rule": "fact: Fiona(If, is)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        },
+        {
+          "step_id": 7,
+          "rule": "fact: is(Fiona, not)",
+          "substitution": {},
+          "confidence": 1.0,
+          "explanation": "Given fact from text"
+        }
+      ],
+      "conclusion": "unknown",
+      "confidence": 0.8
+    },
+    "answer": null,
+    "hallucination_score": null,
+    "metrics": {
+      "runtime": 0.017671585083007812
+    }
+  }
+]

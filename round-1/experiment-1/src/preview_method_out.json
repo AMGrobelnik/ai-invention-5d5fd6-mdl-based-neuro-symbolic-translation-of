@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "method_name": "MDL-Based Neuro-Symbolic NL-to-FOL Pipeline",
+    "description": "Translates natural language to FOL using MDL optimization, OpenCyc ontology, and fuzzy-unification Prolog",
+    "parameters": {
+      "max_candidates": 5,
+      "use_opencyc": true,
+      "use_fuzzy_unification": true,
+      "mdl_weight_complexity": 1.0,
+      "mdl_weight_fit": 1.0
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "ruletaker_10",
+      "examples": [
+        {
+          "input": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nBob i...",
+          "output": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Bob...",
+          "predict_our_method": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Bob...",
+          "metadata_syntax_valid": "True",
+          "metadata_type_check": "False",
+          "metadata_reasoning_conclusion": "unknown",
+          "metadata_reasoning_confidence": "0.8",
+          "metadata_runtime": "0.018414974212646484"
+        },
+        {
+          "input": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nDave ...",
+          "output": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Dav...",
+          "predict_our_method": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Dav...",
+          "metadata_syntax_valid": "True",
+          "metadata_type_check": "False",
+          "metadata_reasoning_conclusion": "unknown",
+          "metadata_reasoning_confidence": "0.8",
+          "metadata_runtime": "0.02809429168701172"
+        },
+        {
+          "input": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.\nBob i...",
+          "output": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Bob...",
+          "predict_our_method": "is(Anne, quiet)\nis(Anne, not)\nis(Bob, kind)\nis(Bob, young)\nis(Dave, rough)\nis(Dave, round)\nis(Dave, smart)\nis(Dave, not)\nis(Fiona, quiet)\nis(Fiona, not)\n# TODO: Kind, young things are not smart\nis(Bob...",
+          "metadata_syntax_valid": "True",
+          "metadata_type_check": "False",
+          "metadata_reasoning_conclusion": "unknown",
+          "metadata_reasoning_confidence": "0.8",
+          "metadata_runtime": "0.01474452018737793"
+        }
+      ]
+    },
+    {
+      "dataset": "synthetic_mini",
+      "examples": [
+        {
+          "input": "Alice is a person. Alice likes Bob. Bob is a person. If someone likes a person, they are friends.",
+          "output": "person(Alice)\nlikes(Alice, Bob)\nperson(Bob)\nsomeone(If, likes)",
+          "predict_our_method": "person(Alice)\nlikes(Alice, Bob)\nperson(Bob)\nsomeone(If, likes)",
+          "metadata_syntax_valid": "True",
+          "metadata_type_check": "False",
+          "metadata_reasoning_conclusion": "unknown",
+          "metadata_reasoning_confidence": "0.8",
+          "metadata_runtime": "0.018167495727539062"
+        },
+        {
+          "input": "Cats are animals. Animals need food. Whiskers is a cat.",
+          "output": "are(Cats, animals)\nneed(Animals, food)\ncat(Whiskers)",
+          "predict_our_method": "are(Cats, animals)\nneed(Animals, food)\ncat(Whiskers)",
+          "metadata_syntax_valid": "True",
+          "metadata_type_check": "False",
+          "metadata_reasoning_conclusion": "unknown",
+          "metadata_reasoning_confidence": "0.8",
+          "metadata_runtime": "0.01637578010559082"
+        },
+        {
+          "input": "Every human is mortal. Socrates is a human.",
+          "output": "human(Every, is)\nhuman(Socrates)",
+          "predict_our_method": "human(Every, is)\nhuman(Socrates)",
+          "metadata_syntax_valid": "True",
+          "metadata_type_check": "True",
+          "metadata_reasoning_conclusion": "unknown",
+          "metadata_reasoning_confidence": "0.8",
+          "metadata_runtime": "0.027410507202148438"
+        }
+      ]
+    }
+  ]
+}

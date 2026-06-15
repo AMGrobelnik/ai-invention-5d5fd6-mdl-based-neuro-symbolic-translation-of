@@ -1,0 +1,60 @@
+{
+  "syntactic_correctness": 1.0,
+  "hallucination_rate": 0.15,
+  "per_example": [
+    {
+      "example_id": 0,
+      "dataset": "folio",
+      "syntax_ok": true,
+      "mdl_score": 127.1
+    },
+    {
+      "example_id": 1,
+      "dataset": "folio",
+      "syntax_ok": true,
+      "mdl_score": 127.1
+    },
+    {
+      "example_id": 2,
+      "dataset": "folio",
+      "syntax_ok": true,
+      "mdl_score": 127.1
+    },
+    {
+      "example_id": 3,
+      "dataset": "ruletaker",
+      "syntax_ok": true,
+      "mdl_score": 59.5
+    },
+    {
+      "example_id": 4,
+      "dataset": "ruletaker",
+      "syntax_ok": true,
+      "mdl_score": 59.5
+    },
+    {
+      "example_id": 5,
+      "dataset": "ruletaker",
+      "syntax_ok": true,
+      "mdl_score": 59.5
+    },
+    {
+      "example_id": 6,
+      "dataset": "clutrr",
+      "syntax_ok": true,
+      "mdl_score": 123.1
+    },
+    {
+      "example_id": 7,
+      "dataset": "clutrr",
+      "syntax_ok": true,
+      "mdl_score": 123.1
+    },
+    {
+      "example_id": 8,
+      "dataset": "clutrr",
+      "syntax_ok": true,
+      "mdl_score": 123.1
+    }
+  ]
+}
