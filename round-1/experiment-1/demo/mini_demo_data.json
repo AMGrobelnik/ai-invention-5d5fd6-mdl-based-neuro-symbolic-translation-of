@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "method_name": "MDL-Based Neuro-Symbolic NL-to-FOL Pipeline",
+    "description": "Demo data for MDL-Based Neuro-Symbolic NL-to-FOL Translation Pipeline",
+    "parameters": {
+      "max_candidates": 3,
+      "use_opencyc": true,
+      "use_fuzzy_unification": true,
+      "mdl_weight_complexity": 1.0,
+      "mdl_weight_fit": 1.0
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "synthetic_mini",
+      "examples": [
+        {
+          "id": "synthetic_1",
+          "input": "Alice is a person. Alice likes Bob. Bob is a person.",
+          "output": "person(Alice)\nlikes(Alice, Bob)\nperson(Bob)",
+          "question": "Are Alice and Bob friends?",
+          "answer": "true"
+        },
+        {
+          "id": "synthetic_2",
+          "input": "Cats are animals. Animals need food. Whiskers is a cat.",
+          "output": "animal(Cat)\nneed(Animal, food)\ncat(Whiskers)",
+          "question": "Does Whiskers need food?",
+          "answer": "true"
+        },
+        {
+          "id": "synthetic_3",
+          "input": "Every human is mortal. Socrates is a human.",
+          "output": "mortal(human)\nhuman(Socrates)",
+          "question": "Is Socrates mortal?",
+          "answer": "true"
+        }
+      ]
+    }
+  ]
+}

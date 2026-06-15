@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "description": "Mini demo dataset for neuro-symbolic NL-to-FOL pipeline",
+    "total_examples": 3,
+    "datasets": ["folio", "ruletaker", "clutrr"]
+  },
+  "datasets": [
+    {
+      "dataset": "folio",
+      "examples": [
+        {
+          "input": "All people who regularly drink coffee are dependent on caffeine. People either regularly drink coffee or joke about being addicted to caffeine. No one who jokes about being addicted to caffeine is unaware that caffeine is a drug.",
+          "output": "Conclusion: Rina is a person who jokes about being addicted to caffeine or unaware that caffeine is a drug. Label: True",
+          "metadata_dataset": "folio",
+          "metadata_has_gold_fol": true,
+          "metadata_label": "True"
+        }
+      ]
+    },
+    {
+      "dataset": "ruletaker",
+      "examples": [
+        {
+          "input": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.",
+          "output": "Question: Bob is kind. Answer: entailment",
+          "metadata_dataset": "ruletaker",
+          "metadata_question": "Bob is kind.",
+          "metadata_label": "entailment"
+        }
+      ]
+    },
+    {
+      "dataset": "clutrr",
+      "examples": [
+        {
+          "input": "[Herman] asked his son, [James], to go grocery shopping for him. [James] was busy and sent his wife, [Rosalee], instead.",
+          "output": "Query: ('Herman', 'Rosalee') Target: daughter-in-law",
+          "metadata_dataset": "clutrr",
+          "metadata_query": "('Herman', 'Rosalee')",
+          "metadata_target": "daughter-in-law"
+        }
+      ]
+    }
+  ]
+}

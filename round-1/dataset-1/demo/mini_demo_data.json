@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "description": "Mini demo dataset for neuro-symbolic FOL translation pipeline",
+    "total_examples": 6,
+    "datasets": [
+      "folio",
+      "ruletaker",
+      "clutrr"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "folio",
+      "examples": [
+        {
+          "input": "All people who regularly drink coffee are dependent on caffeine.\nPeople either regularly drink coffee or joke about being addicted to caffeine.\nNo one who jokes about being addicted to caffeine is una...",
+          "output": "Conclusion: Rina is a person who jokes about being addicted to caffeine or unaware that caffeine is a drug.\nLabel: True",
+          "metadata_dataset": "folio",
+          "metadata_has_gold_fol": true,
+          "metadata_label": "True",
+          "metadata_story_id": 406,
+          "metadata_gold_fol": [
+            "\u2200x (Drinks(x) \u2192 Dependent(x))",
+            "\u2200x (Drinks(x) \u2295 Jokes(x))",
+            "\u2200x (Jokes(x) \u2192 \u00acUnaware(x))"
+          ]
+        },
+        {
+          "input": "All people who regularly drink coffee are dependent on caffeine.\nPeople either regularly drink coffee or joke about being addicted to caffeine.\nNo one who jokes about being addicted to caffeine is una...",
+          "output": "Conclusion: Rina is either a person who jokes about being addicted to caffeine or is unaware that caffeine is a drug.\nLabel: True",
+          "metadata_dataset": "folio",
+          "metadata_has_gold_fol": true,
+          "metadata_label": "True",
+          "metadata_story_id": 406,
+          "metadata_gold_fol": [
+            "\u2200x (Drinks(x) \u2192 Dependent(x))",
+            "\u2200x (Drinks(x) \u2295 Jokes(x))",
+            "\u2200x (Jokes(x) \u2192 \u00acUnaware(x))"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "ruletaker",
+      "examples": [
+        {
+          "input": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.",
+          "output": "Question: Bob is kind.\nAnswer: entailment",
+          "metadata_dataset": "ruletaker",
+          "metadata_question": "Bob is kind.",
+          "metadata_label": "entailment",
+          "metadata_depth": "depth-1"
+        },
+        {
+          "input": "Anne is quiet. Anne is not young. Bob is kind. Bob is young. Dave is rough. Dave is round. Dave is smart. Dave is not young. Fiona is quiet. Fiona is not round. Kind, young things are not smart.",
+          "output": "Question: Dave is not smart.\nAnswer: not entailment",
+          "metadata_dataset": "ruletaker",
+          "metadata_question": "Dave is not smart.",
+          "metadata_label": "not entailment",
+          "metadata_depth": "depth-1"
+        }
+      ]
+    },
+    {
+      "dataset": "clutrr",
+      "examples": [
+        {
+          "input": "[Herman] asked his son, [James], to go grocery shopping for him. [James] was busy and sent his wife, [Rosalee], instead.",
+          "output": "Query: ('Herman', 'Rosalee')\nTarget: daughter-in-law",
+          "metadata_dataset": "clutrr",
+          "metadata_query": "('Herman', 'Rosalee')",
+          "metadata_target": "daughter-in-law",
+          "metadata_has_story_edges": true
+        },
+        {
+          "input": "[Stephanie] and her brother [Herman] are playing the opening game. [Herman]'s son [Guy] is going to watch them.",
+          "output": "Query: ('Stephanie', 'Guy')\nTarget: nephew",
+          "metadata_dataset": "clutrr",
+          "metadata_query": "('Stephanie', 'Guy')",
+          "metadata_target": "nephew",
+          "metadata_has_story_edges": true
+        }
+      ]
+    }
+  ]
+}
